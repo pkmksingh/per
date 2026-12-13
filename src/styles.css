@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --color-bg: #090b10;
+  --color-bg-elevated: #10131a;
+  --color-bg-muted: #161b24;
+  --color-fg: #eef1f6;
+  --color-muted: #8b93a1;
+  --color-subtle: #5c6573;
+  --color-border: #232a36;
+  --color-border-strong: #323b4a;
+  --color-accent: #9aabbf;
+  --color-call: #c45c4a;
+  --color-put: #3f8f6b;
+  --color-call-dim: color-mix(in oklab, var(--color-call) 22%, transparent);
+  --color-put-dim: color-mix(in oklab, var(--color-put) 22%, transparent);
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --shadow-border: 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes pulse-live {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes tick-up {
+  0% {
+    background-color: rgba(63, 143, 107, 0.3);
+    color: #4ade80;
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes tick-down {
+  0% {
+    background-color: rgba(196, 92, 74, 0.3);
+    color: #f87171;
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.live-dot {
+  animation: pulse-live 1.8s var(--ease-in-out, ease-in-out) infinite;
+}
+
+.flash-up {
+  animation: tick-up 0.9s ease-out;
+}
+
+.flash-down {
+  animation: tick-down 0.9s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot,
+  .flash-up,
+  .flash-down {
+    animation: none;
+  }
+}
+
